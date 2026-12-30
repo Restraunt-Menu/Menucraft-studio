@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MenuCraft Studio — 200-Design Restaurant &amp; Hotel QR Menu Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:wght@600;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&family=Josefin+Sans:wght@400;600;700&family=Lato:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Lora:wght@500;700&family=Manrope:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- FIRST-TIME ENTRY GATE: 1. CUSTOMIZE MENU | 2. ADMIN (6-DIGIT PIN) -->
+  <div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+    <div class="entry-card">
+      <div class="entry-logo">M</div>
+      <h1 class="entry-title" id="entryTitle">MenuCraft Studio</h1>
+      <p class="entry-sub" id="entrySubtitle">Choose how you want to open the menu builder</p>
+
+      <div class="entry-options" id="entryOptionsStep">
+        <button type="button" class="entry-opt entry-opt-primary" id="btnEntryCustomize">
+          <div class="entry-opt-icon">&#127912;</div>
+          <div>
+            <div class="entry-opt-title">1. Customize Menu</div>
+            <div class="entry-opt-desc">Design colours, UI/UX, layout, fonts, hero banner &amp; menu items</div>
+          </div>
+        </button>
+        <button type="button" class="entry-opt" id="btnEntryAdmin">
+          <div class="entry-opt-icon">&#128274;</div>
+          <div>
+            <div class="entry-opt-title">2. Admin</div>
+            <div class="entry-opt-desc">Enter 6-digit PIN to unlock HTML export, backup &amp; API settings</div>
+          </div>
+        </button>
+      </div>
+
+      <form class="entry-pin-step" id="entryPinStep" autocomplete="off">
+        <label class="field-label" for="entryPinInput" style="justify-content:center;">Enter 6-Digit Admin PIN</label>
+        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" class="entry-pin-input" id="entryPinInput" placeholder="••••••" aria-label="6-digit Admin PIN" />
+        <div class="entry-pin-error" id="entryPinError"></div>
+        <div class="entry-pin-actions">
+          <button type="button" class="btn" id="btnPinBack">&larr; Back</button>
+          <button type="submit" class="btn btn-primary" id="btnPinSubmit">Unlock Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- LEFT PANEL: 4-TAB EDITOR -->
+    <aside class="editor-panel">
+      <header class="editor-header">
+        <div class="brand">
+          <div class="brand-icon">M</div>
+          <div>
+            <div class="brand-title">MenuCraft Studio</div>
+            <div class="brand-sub">200 Design Presets • QR Menu Builder</div>
+          </div>
+        </div>
+        <div class="save-badge"><span class="save-dot"></span><span>Auto-saved</span></div>
+      </header>
+
+      <!-- 4 Main Tabs -->
+      <nav class="editor-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="design" role="tab" aria-selected="true">1. Design</button>
+        <button type="button" class="tab-btn" data-tab="info" role="tab" aria-selected="false">2. Info</button>
+        <button type="button" class="tab-btn" data-tab="menu" role="tab" aria-selected="false">3. Menu <span class="tab-count" id="dishCountBadge">0</span></button>
+      </nav>
+
+      <div class="editor-body">
+        <!-- TAB 1: DESIGN (4 SECTIONS × 50 DESIGNS EACH = 200 DESIGNS) -->
+        <section class="tab-pane active" id="pane-design">
+          <div class="design-subtabs" role="tablist">
+            <button type="button" class="dsub-btn active" data-dsub="colour"><span>1. Colour</span><span class="dsub-num">50 Themes</span></button>
+            <button type="button" class="dsub-btn" data-dsub="uiux"><span>2. UI / UX</span><span class="dsub-num">50 Styles</span></button>
+            <button type="button" class="dsub-btn" data-dsub="layout"><span>3. Layout</span><span class="dsub-num">50</span></button>
+            <button type="button" class="dsub-btn" data-dsub="font"><span>4. Font</span><span class="dsub-num">50</span></button>
+            <button type="button" class="dsub-btn" data-dsub="hero"><span>5. Hero</span><span class="dsub-num">Custom</span></button>
+          </div>
+
+          <!-- 1. COLOUR (50 Palettes) -->
+          <div class="dsub-pane active" id="dsub-colour">
+            <input type="search" class="catalog-search" id="searchColour" placeholder="Search 50 colour themes (e.g. Gold, Bistro, Ocean, Dark)..." />
+            <div class="catalog-meta">
+              <span id="countColour">Showing 50 / 50 Colour Themes</span>
+              <span id="activeColourLabel">Active: #1</span>
+            </div>
+            <div class="catalog-grid" id="gridColour"></div>
+
+            <div class="section-title">Fine-Tune Custom Colors</div>
+            <div class="color-grid">
+              <label class="color-control"><input type="color" data-color="bg" /><div class="color-meta"><span class="color-meta-label">Background</span><input type="text" class="color-hex" data-hex="bg" maxlength="7" /></div></label>
+              <label class="color-control"><input type="color" data-color="card" /><div class="color-meta"><span class="color-meta-label">Card / Surface</span><input type="text" class="color-hex" data-hex="card" maxlength="7" /></div></label>
+              <label class="color-control"><input type="color" data-color="accent" /><div class="color-meta"><span class="color-meta-label">Accent</span><input type="text" class="color-hex" data-hex="accent" maxlength="7" /></div></label>
+              <label class="color-control"><input type="color" data-color="text" /><div class="color-meta"><span class="color-meta-label">Primary Text</span><input type="text" class="color-hex" data-hex="text" maxlength="7" /></div></label>
+              <label class="color-control"><input type="color" data-color="muted" /><div class="color-meta"><span class="color-meta-label">Muted Text</span><input type="text" class="color-hex" data-hex="muted" maxlength="7" /></div></label>
+            </div>
+          </div>
+
+          <!-- 2. UI/UX (50 Styles) -->
+          <div class="dsub-pane" id="dsub-uiux">
+            <input type="search" class="catalog-search" id="searchUiux" placeholder="Search 50 UI/UX styles (e.g. Glass, Brutalist, Dots, Pill)..." />
+            <div class="catalog-meta">
+              <span id="countUiux">Showing 50 / 50 UI/UX Styles</span>
+              <span id="activeUiuxLabel">Active: #1</span>
+            </div>
+            <div class="catalog-grid" id="gridUiux"></div>
+
+            <div class="section-title">Fine-Tune Custom UI / UX</div>
+            <div class="custom-panel-grid">
+              <div class="field-group">
+                <label class="field-label" for="custCardStyle">Card Style</label>
+                <select class="select" id="custCardStyle" data-uiux="cardStyle">
+                  <option value="minimalist">Minimalist</option>
+                  <option value="shadow">Soft Shadow</option>
+                  <option value="border">Thin Border</option>
+                  <option value="brutalist">Brutalist</option>
+                  <option value="glass">Glass</option>
+                  <option value="accent-left">Accent Left</option>
+                  <option value="double">Double Border</option>
+                  <option value="soft">Soft Tint</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custPriceStyle">Price Style</label>
+                <select class="select" id="custPriceStyle" data-uiux="priceStyle">
+                  <option value="plain">Plain</option>
+                  <option value="pill">Pill Badge</option>
+                  <option value="outline">Outline</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custTagStyle">Tag Style</label>
+                <select class="select" id="custTagStyle" data-uiux="tagStyle">
+                  <option value="solid">Solid</option>
+                  <option value="outline">Outline</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custNavStyle">Category Nav</label>
+                <select class="select" id="custNavStyle" data-uiux="navStyle">
+                  <option value="pills">Pills</option>
+                  <option value="tabs">Underline Tabs</option>
+                  <option value="square">Square</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custRadius"><span>Corner Radius</span><span id="valCustRadius">12px</span></label>
+                <input type="range" id="custRadius" min="0" max="24" step="2" data-uiux-num="radius" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custPad"><span>Card Padding</span><span id="valCustPad">12px</span></label>
+                <input type="range" id="custPad" min="6" max="20" step="1" data-uiux-num="pad" />
+              </div>
+            </div>
+            <label class="toggle-row">
+              <div class="toggle-info"><div class="toggle-title">Dotted Price Leader Lines</div><div class="toggle-desc">Classic dots between dish name &amp; price</div></div>
+              <span class="switch"><input type="checkbox" data-uiux-check="dottedLines" /><span class="slider"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-info"><div class="toggle-title">Subtle Paper Grain Texture</div><div class="toggle-desc">Fine printed menu paper overlay</div></div>
+              <span class="switch"><input type="checkbox" data-uiux-check="paperGrain" /><span class="slider"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-info"><div class="toggle-title">Glassmorphism Sticky Bar</div><div class="toggle-desc">Frosted blur behind search &amp; pills</div></div>
+              <span class="switch"><input type="checkbox" data-uiux-check="glassBar" /><span class="slider"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-info"><div class="toggle-title">"My Table Shortlist" Feature</div><div class="toggle-desc">+ button per dish + floating order pad &amp; total</div></div>
+              <span class="switch"><input type="checkbox" data-check="enableShortlist" /><span class="slider"></span></span>
+            </label>
+          </div>
+
+          <!-- 3. HOME SCREEN LAYOUT (50 Layouts) -->
+          <div class="dsub-pane" id="dsub-layout">
+            <input type="search" class="catalog-search" id="searchLayout" placeholder="Search 50 home screen layouts (e.g. Arch, 2-Col, Tall, Thumb)..." />
+            <div class="catalog-meta">
+              <span id="countLayout">Showing 50 / 50 Home Screen Layouts</span>
+              <span id="activeLayoutLabel">Active: #1</span>
+            </div>
+            <div class="catalog-grid" id="gridLayout"></div>
+
+            <div class="section-title">Fine-Tune Custom Home Layout</div>
+            <div class="custom-panel-grid">
+              <div class="field-group" style="grid-column:1 / -1;">
+                <label class="field-label" for="custHeroClass">Hero Banner Style</label>
+                <select class="select" id="custHeroClass" data-layout="heroClass">
+                  <option value="hero-default">Classic Hero</option>
+                  <option value="hero-arch">Arch Curve Hero</option>
+                  <option value="hero-tall">Magazine Tall Hero</option>
+                  <option value="hero-left">Left-Aligned Hero</option>
+                  <option value="hero-framed">Framed Card Hero</option>
+                  <option value="hero-compact">Compact Strip Hero</option>
+                  <option value="hero-minimal">Minimal Text Header</option>
+                  <option value="hero-solid">Solid Accent Header</option>
+                  <option value="hero-tall hero-left">Tall Left Editorial</option>
+                  <option value="hero-arch hero-left">Arch Left Boutique</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custCols">Menu Columns</label>
+                <select class="select" id="custCols" data-layout-num="cols">
+                  <option value="1">1-Column Classic</option>
+                  <option value="2">2-Column Grid</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custPhoto">Dish Photo</label>
+                <select class="select" id="custPhoto" data-layout="photo">
+                  <option value="thumb">Thumb Left</option>
+                  <option value="thumb-right">Thumb Right</option>
+                  <option value="large">Large Top Photo</option>
+                  <option value="hidden">Hidden (Text-Only)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custCat">Category Title</label>
+                <select class="select" id="custCat" data-layout="cat">
+                  <option value="underline">Accent Underline</option>
+                  <option value="leftbar">Left Accent Bar</option>
+                  <option value="centered">Centered</option>
+                  <option value="pill">Pill Badge</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. FONT (50 Pairings) -->
+          <div class="dsub-pane" id="dsub-font">
+            <input type="search" class="catalog-search" id="searchFont" placeholder="Search 50 font pairings (e.g. Playfair, Cinzel, Oswald, Serif)..." />
+            <div class="catalog-meta">
+              <span id="countFont">Showing 50 / 50 Font Pairings</span>
+              <span id="activeFontLabel">Active: #1</span>
+            </div>
+            <div class="catalog-grid" id="gridFont"></div>
+
+            <div class="section-title">Fine-Tune Custom Font</div>
+            <div class="custom-panel-grid">
+              <div class="field-group">
+                <label class="field-label" for="custHeadFont">Heading Font</label>
+                <select class="select" id="custHeadFont" data-font="headingName">
+                  <option value="Playfair Display">Playfair Display</option>
+                  <option value="Cinzel">Cinzel</option>
+                  <option value="Oswald">Oswald</option>
+                  <option value="Cormorant Garamond">Cormorant Garamond</option>
+                  <option value="Bodoni Moda">Bodoni Moda</option>
+                  <option value="DM Serif Display">DM Serif Display</option>
+                  <option value="Fraunces">Fraunces</option>
+                  <option value="Libre Baskerville">Libre Baskerville</option>
+                  <option value="Bebas Neue">Bebas Neue</option>
+                  <option value="Syne">Syne</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custBodyFont">Body Font</label>
+                <select class="select" id="custBodyFont" data-font="bodyName">
+                  <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                  <option value="Inter">Inter</option>
+                  <option value="DM Sans">DM Sans</option>
+                  <option value="Montserrat">Montserrat</option>
+                  <option value="Lato">Lato</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custLs">Letter Spacing</label>
+                <select class="select" id="custLs" data-font="ls">
+                  <option value="0em">Tight (0em)</option>
+                  <option value="0.01em">Subtle (0.01em)</option>
+                  <option value="0.02em">Normal (0.02em)</option>
+                  <option value="0.04em">Wide (0.04em)</option>
+                  <option value="0.05em">Luxury (0.05em)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custTt">Heading Case</label>
+                <select class="select" id="custTt" data-font="tt">
+                  <option value="none">Normal Case</option>
+                  <option value="uppercase">UPPERCASE</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. HERO BANNER CUSTOMIZER -->
+          <div class="dsub-pane" id="dsub-hero">
+            <div class="section-title">Banner Image (URL or Upload)</div>
+            <div class="field-group">
+              <label class="field-label" for="inHeroUrlDesign">Hero Banner Image URL</label>
+              <input class="input" id="inHeroUrlDesign" type="url" data-bind="heroImageUrl" placeholder="Paste URL or click Upload Image below" />
+              <div class="hero-upload-row">
+                <button type="button" class="btn btn-sm btn-primary" id="btnHeroUploadDesign" style="flex:1;">&#128247; Upload Image</button>
+                <button type="button" class="btn btn-sm" id="btnHeroResetDesign">Reset</button>
+              </div>
+              <img class="hero-mini-prev" id="heroMiniPrevDesign" src="" alt="Hero banner preview" />
+            </div>
+
+            <div class="section-title">Customize Hero Banner</div>
+            <label class="toggle-row">
+              <div class="toggle-info"><div class="toggle-title">Show Banner Photo</div><div class="toggle-desc">Turn off for clean solid accent color header</div></div>
+              <span class="switch"><input type="checkbox" data-hero-check="showImage" /><span class="slider"></span></span>
+            </label>
+            <div class="custom-panel-grid">
+              <div class="field-group">
+                <label class="field-label" for="custHeroHeight"><span>Banner Height</span><span id="valHeroHeight">200px</span></label>
+                <input type="range" id="custHeroHeight" min="110" max="320" step="10" data-hero-num="height" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custHeroOverlayDesign"><span>Overlay Opacity</span><span id="valHeroOverlayDesign">55%</span></label>
+                <input type="range" id="custHeroOverlayDesign" min="0" max="80" step="5" data-bind-num="heroOverlayOpacity" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custHeroTitleSize"><span>Title Size</span><span id="valHeroTitleSize">24px</span></label>
+                <input type="range" id="custHeroTitleSize" min="18" max="36" step="1" data-hero-num="titleSize" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custHeroRadius"><span>Bottom Curve</span><span id="valHeroRadius">0px</span></label>
+                <input type="range" id="custHeroRadius" min="0" max="40" step="2" data-hero-num="radius" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custHeroAlign">Title Alignment</label>
+                <select class="select" id="custHeroAlign" data-hero="align">
+                  <option value="">Auto (from Layout)</option>
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custHeroPos">Image Position</label>
+                <select class="select" id="custHeroPos" data-hero="imgPos">
+                  <option value="center">Center</option>
+                  <option value="top">Top</option>
+                  <option value="bottom">Bottom</option>
+                </select>
+              </div>
+              <label class="color-control" style="grid-column:1 / -1;">
+                <input type="color" id="custHeroOverlayColor" data-hero="overlayColor" />
+                <div class="color-meta">
+                  <span class="color-meta-label">Overlay Tint Color</span>
+                  <span class="color-hex" id="valHeroOverlayColor" style="display:block;">#0C0A09</span>
+                </div>
+              </label>
+            </div>
+            <div class="section-title">Restaurant Logo (URL or Upload)</div>
+            <div class="field-group">
+              <label class="field-label" for="inLogoUrlDesign">Restaurant Logo URL</label>
+              <input class="input" id="inLogoUrlDesign" type="url" data-bind="logoUrl" placeholder="Paste URL or click Upload Logo below" />
+              <div class="hero-upload-row">
+                <input type="file" id="inLogoFile" accept="image/*" hidden />
+                <button type="button" class="btn btn-sm btn-primary" id="btnLogoUploadDesign" style="flex:1;">&#128247; Upload Logo</button>
+                <button type="button" class="btn btn-sm" id="btnLogoClearDesign">Remove</button>
+              </div>
+              <img class="hero-mini-prev" id="logoMiniPrevDesign" src="" alt="Restaurant logo preview" style="display:none;width:72px;height:72px;object-fit:contain;background:#F3F4F6;" />
+            </div>
+            <label class="toggle-row">
+              <div class="toggle-info"><div class="toggle-title">Show Logo on Hero Banner</div><div class="toggle-desc">Display uploaded logo inside the hero poster</div></div>
+              <span class="switch"><input type="checkbox" data-logo-check="showLogo" /><span class="slider"></span></span>
+            </label>
+            <div class="custom-panel-grid">
+              <div class="field-group">
+                <label class="field-label" for="custLogoSize"><span>Logo Size</span><span id="valLogoSize">56px</span></label>
+                <input type="range" id="custLogoSize" min="28" max="110" step="2" data-logo-num="size" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custLogoGap"><span>Gap / Offset</span><span id="valLogoGap">10px</span></label>
+                <input type="range" id="custLogoGap" min="0" max="36" step="2" data-logo-num="gap" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custLogoPos">Logo Position</label>
+                <select class="select" id="custLogoPos" data-logo="position">
+                  <option value="above">Above Name</option>
+                  <option value="top-left">Top-Left</option>
+                  <option value="top-center">Top-Center</option>
+                  <option value="top-right">Top-Right</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="custLogoShape">Logo Shape</label>
+                <select class="select" id="custLogoShape" data-logo="shape">
+                  <option value="circle">Circle</option>
+                  <option value="rounded">Rounded</option>
+                  <option value="square">Square / Original</option>
+                </select>
+              </div>
+              <div class="field-group" style="grid-column:1 / -1;">
+                <label class="field-label" for="custLogoBg">Logo Background</label>
+                <select class="select" id="custLogoBg" data-logo="bg">
+                  <option value="transparent">Transparent</option>
+                  <option value="white">White Card</option>
+                  <option value="dark">Dark Frosted</option>
+                </select>
+              </div>
+            </div>
+            <label class="toggle-row">
+              <div class="toggle-info"><div class="toggle-title">Logo Border Ring</div><div class="toggle-desc">Subtle crisp border around the logo</div></div>
+              <span class="switch"><input type="checkbox" data-logo-check="border" /><span class="slider"></span></span>
+            </label>
+
+            <button type="button" class="btn btn-sm" id="btnResetHeroCustom" style="width:100%;">Reset Hero Customizations to Default</button>
+          </div>
+        </section>
+
+        <!-- TAB 2: RESTAURANT / HOTEL INFO -->
+        <section class="tab-pane" id="pane-info">
+          <div class="section-block">
+            <div class="section-title">Business &amp; Hero Banner</div>
+            <div class="field-group">
+              <label class="field-label" for="inBizName">Business Name (Restaurant or Hotel)</label>
+              <input class="input" id="inBizName" type="text" data-bind="businessName" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inHeroUrl">Hero Banner Image URL / Upload</label>
+              <input class="input" id="inHeroUrl" type="url" data-bind="heroImageUrl" placeholder="Paste URL or click Upload Image" />
+              <div class="hero-upload-row">
+                <input type="file" id="inHeroFile" accept="image/*" hidden />
+                <button type="button" class="btn btn-sm btn-primary" id="btnHeroUpload" style="flex:1;">&#128247; Upload Image</button>
+                <button type="button" class="btn btn-sm" id="btnHeroReset">Reset</button>
+              </div>
+              <img class="hero-mini-prev" id="heroMiniPrev" src="" alt="Hero banner preview" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inOverlay"><span>Dark Overlay Opacity</span><span id="valOverlay">55%</span></label>
+              <input type="range" id="inOverlay" min="0" max="80" step="5" data-bind-num="heroOverlayOpacity" />
+            </div>
+            <div class="field-group"><label class="field-label" for="inCurrency">Currency Symbol</label><input class="input" id="inCurrency" type="text" maxlength="5" data-bind="currency" /></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-title">Sticky Bottom Website Button</div>
+            <div class="field-group"><label class="field-label" for="inWebText">Website Button Text</label><input class="input" id="inWebText" type="text" data-bind="websiteBtnText" /></div>
+            <div class="field-group"><label class="field-label" for="inWebUrl">Restaurant / Hotel Website URL</label><input class="input" id="inWebUrl" type="url" data-bind="websiteUrl" /></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-title">Optional Footer, Wi-Fi &amp; Socials</div>
+            <div class="field-group"><label class="field-label" for="inAddr">Address</label><input class="input" id="inAddr" type="text" data-bind="address" /></div>
+            <div class="field-group"><label class="field-label" for="inHours">Opening Hours</label><input class="input" id="inHours" type="text" data-bind="hours" /></div>
+            <label class="toggle-row">
+              <div class="toggle-info"><div class="toggle-title">Show Free Wi-Fi Icon (Optional)</div><div class="toggle-desc">Display Wi-Fi button in the top-right hero corner</div></div>
+              <span class="switch"><input type="checkbox" data-check="enableWifi" /><span class="slider"></span></span>
+            </label>
+            <div class="field-row" id="wifiFieldsRow">
+              <div class="field-group"><label class="field-label" for="inWifiName">Free Wi-Fi Network</label><input class="input" id="inWifiName" type="text" data-bind="wifiName" /></div>
+              <div class="field-group"><label class="field-label" for="inWifiPass">Wi-Fi Password</label><input class="input" id="inWifiPass" type="text" data-bind="wifiPass" /></div>
+            </div>
+            <div class="field-row">
+              <div class="field-group"><label class="field-label" for="inIg">Instagram URL</label><input class="input" id="inIg" type="url" data-bind="socialInstagram" /></div>
+              <div class="field-group"><label class="field-label" for="inFb">Facebook URL</label><input class="input" id="inFb" type="url" data-bind="socialFacebook" /></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: MENU (UNIFIED SINGLE TAB) -->
+        <section class="tab-pane" id="pane-menu">
+          <div class="section-title" style="margin-top:0;">Add Image of Physical Menu</div>
+          <div class="upload-dropzone" id="uploadDropzone" style="margin-bottom:8px;">
+            <div style="font-size:22px;margin-bottom:4px;">&#128247;</div>
+            <div style="font-size:13px;font-weight:700;">Add Image of Physical Menu (JPG / PNG / WebP)</div>
+            <div style="font-size:11.5px;color:var(--ui-muted);margin-top:3px;">Click to attach a photo of your printed menu — included automatically in your ZIP</div>
+            <input type="file" id="menuImageInput" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+            <img id="menuUploadPreview" class="upload-preview" alt="Uploaded physical menu preview" />
+          </div>
+          <button type="button" class="btn btn-sm" id="btnClearMenuPhoto" style="width:100%;display:none;margin-bottom:12px;">Remove Physical Menu Image</button>
+
+          <div class="section-title">Menu Items</div>
+          <div class="menu-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" id="btnLoadSample">Load Sample US Menu</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btnClearAll">Clear All</button>
+          </div>
+
+          <form class="dish-form-card" id="dishForm">
+            <div class="dish-form-header">
+              <span class="dish-form-title" id="dishFormTitle">Add New Dish</span>
+              <button type="button" class="btn btn-sm" id="btnCancelEdit" style="display:none;">Cancel Edit</button>
+            </div>
+            <div class="field-row">
+              <div class="field-group"><label class="field-label" for="dishCategory">Category</label><input class="input" id="dishCategory" list="categorySuggestions" type="text" placeholder="e.g. Starters" required /><datalist id="categorySuggestions"></datalist></div>
+              <div class="field-group"><label class="field-label" for="dishPrice">Price</label><input class="input" id="dishPrice" type="text" placeholder="e.g. 14.50" required /></div>
+            </div>
+            <div class="field-group"><label class="field-label" for="dishName">Item Name</label><input class="input" id="dishName" type="text" placeholder="e.g. Truffle Parmesan Fries" required /></div>
+            <div class="field-group"><label class="field-label" for="dishDesc">Description</label><textarea class="textarea" id="dishDesc" placeholder="Short appetizing description..."></textarea></div>
+            <div class="field-group">
+              <label class="field-label" for="dishImage">Dish Image URL / Upload</label>
+              <input class="input" id="dishImage" type="url" placeholder="Paste URL, Upload Image, or Auto-Find" />
+              <div class="hero-upload-row">
+                <input type="file" id="dishImageFile" accept="image/*" hidden />
+                <button type="button" class="btn btn-sm btn-primary" id="btnDishUpload" style="flex:1;">&#128247; Upload Image</button>
+                <button type="button" class="btn btn-sm" id="btnAutoFindPhoto">Auto-Find</button>
+                <button type="button" class="btn btn-sm" id="btnDishImgClear">Clear</button>
+              </div>
+              <img class="hero-mini-prev" id="dishImgMiniPrev" src="" alt="Dish image preview" style="display:none;height:70px;" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dishTags">Dietary Tags</label>
+              <input class="input" id="dishTags" type="text" placeholder="Popular, Veg, GF, Spicy" />
+              <div class="badge-chips" id="badgeChips">
+                <button type="button" class="badge-chip" data-tag="Popular">★ Popular</button>
+                <button type="button" class="badge-chip" data-tag="Veg">🌿 Veg</button>
+                <button type="button" class="badge-chip" data-tag="GF">GF</button>
+                <button type="button" class="badge-chip" data-tag="Spicy">🌶️ Spicy</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" id="btnSaveDish">+ Add Dish to Menu</button>
+          </form>
+
+          <div class="section-title" style="margin-top:14px;">Current Menu Items</div>
+          <div class="dish-list" id="dishList"></div>
+        </section>
+
+      </div>
+
+      <!-- STICKY GENERATE BAR -->
+      <div class="editor-footer-bar">
+        <button type="button" class="btn-generate" id="btnOpenGenerate">
+          <span>&#128230;</span>
+          <span>Generate ZIP Package</span>
+        </button>
+        <button type="button" class="btn btn-sm admin-only" id="btnImportJson" title="Import client menu-config.json">Import JSON</button>
+        <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
+      </div>
+    </aside>
+
+    <!-- GENERATE ZIP MODAL -->
+    <div class="zip-modal-bg" id="zipModalBg" role="dialog" aria-modal="true" aria-labelledby="zipModalTitle">
+      <div class="zip-modal">
+        <div class="zip-modal-head">
+          <div class="zip-modal-title" id="zipModalTitle">Your Menu ZIP is Ready</div>
+          <button type="button" class="btn btn-icon" id="btnCloseZipModal" aria-label="Close">&#10005;</button>
+        </div>
+        <p style="font-size:12.5px;color:var(--ui-muted);line-height:1.45;">
+          Download this ZIP file and send it to the developer to publish your live QR menu.
+        </p>
+        <div class="zip-file-list" id="zipFileList"></div>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-primary" id="btnDownloadZip" style="flex:1;padding:10px 14px;">&#11015;&#65039; Download ZIP File</button>
+        </div>
+        <div class="btn-row admin-only" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--ui-border);">
+          <button type="button" class="btn btn-sm" id="btnDownloadHtml" style="flex:1;">Download index.html</button>
+          <button type="button" class="btn btn-sm" id="btnCopyHtml" style="flex:1;">Copy HTML</button>
+          <button type="button" class="btn btn-sm" id="btnExportJson">JSON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRAGGABLE SPLIT DIVIDER -->
+    <div class="split-resizer" id="splitResizer" role="separator" aria-orientation="vertical" aria-label="Resize editor and preview panels" title="Drag to resize (Double-click to reset)"></div>
+
+    <!-- RIGHT PANEL: LIVE MOBILE PREVIEW -->
+    <main class="preview-panel" id="previewPanel">
+      <div class="preview-topbar">
+        <div class="preview-label">
+          <span class="live-dot"></span>
+          <span>Live Preview • Galaxy S26</span>
+        </div>
+        <div class="active-pills-summary">
+          <span class="mode-pill" id="pillActiveCombo">C1 • U1 • L1 • F1</span>
+          <button type="button" class="mode-pill" id="modeBadge" title="Click to switch mode">Client Mode</button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div class="phone-frame">
+          <div class="phone-screen" id="phoneScreen">
+            <div class="m-grain" id="previewGrain"></div>
+
+            <div class="phone-statusbar">
+              <span>9:41</span>
+              <div class="phone-notch"></div>
+              <span>5G • 100%</span>
+            </div>
+
+            <div class="menu-scroll" id="previewScroll">
+              <header class="m-hero" id="previewHero">
+                <img class="m-hero-img" id="previewHeroImg" alt="Restaurant atmosphere" />
+                <div class="m-hero-overlay" id="previewHeroOverlay"></div>
+                <div class="m-hero-actions">
+                  <button type="button" class="m-float-btn" id="previewWifiBtn" title="Free Wi-Fi" aria-label="Free Wi-Fi">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  </button>
+                </div>
+                <div class="m-hero-logo-wrap" id="previewHeroLogoAbs"><img class="m-hero-logo-img" id="previewHeroLogoAbsImg" alt="Restaurant logo" /></div>
+                <div class="m-hero-content">
+                  <div class="m-hero-logo-wrap" id="previewHeroLogoInline"><img class="m-hero-logo-img" id="previewHeroLogoInlineImg" alt="Restaurant logo" /></div>
+                  <h1 class="m-title" id="previewTitle"></h1>
+                </div>
+              </header>
+
+              <div class="m-sticky-controls" id="previewStickyControls">
+                <div class="m-search-wrap">
+                  <span class="m-search-icon" aria-hidden="true">&#128269;</span>
+                  <input type="search" class="m-search" id="previewSearch" placeholder="Search dishes or ingredients..." />
+                </div>
+                <div class="m-pills" id="previewPills"></div>
+                <div class="m-diet-row" id="previewDietRow">
+                  <button type="button" class="m-diet-chip" data-diet="Popular">&#9733; Popular</button>
+                  <button type="button" class="m-diet-chip" data-diet="Veg">&#127807; Veg</button>
+                  <button type="button" class="m-diet-chip" data-diet="GF">GF</button>
+                  <button type="button" class="m-diet-chip" data-diet="Spicy">&#127798;&#65039; Spicy</button>
+                </div>
+              </div>
+
+              <div class="m-list" id="previewList"></div>
+
+              <footer class="m-footer" id="previewFooter">
+                <div class="m-socials" id="previewSocials"></div>
+                <div class="m-footer-addr" id="previewFooterAddr"></div>
+              </footer>
+            </div>
+
+            <div class="m-footer-stack">
+              <button type="button" class="m-shortlist-pill" id="previewShortlistPill">
+                <span id="previewShortlistSummary">0 items shortlisted</span>
+                <span>View List &uarr;</span>
+              </button>
+              <a class="m-cta-btn" id="previewWebsiteBtn" href="#" target="_blank" rel="noopener noreferrer">Visit Our Website &rarr;</a>
+            </div>
+
+            <div class="m-drawer-backdrop" id="previewDrawerBackdrop">
+              <div class="m-drawer" role="dialog" aria-label="My Table Shortlist">
+                <div class="m-drawer-head"><div class="m-drawer-title">My Table Shortlist</div><button type="button" class="m-drawer-close" id="previewDrawerClose">&times;</button></div>
+                <div class="m-drawer-items" id="previewDrawerItems"></div>
+                <div class="m-drawer-foot"><div class="m-sl-total" id="previewDrawerTotal">Est. Total: $0.00</div><button type="button" class="m-sl-clear" id="previewDrawerClear">Clear List</button></div>
+              </div>
+            </div>
+
+            <div class="m-drawer-backdrop" id="previewWifiBackdrop">
+              <div class="m-drawer" role="dialog" aria-label="Guest Wi-Fi">
+                <div class="m-drawer-head"><div class="m-drawer-title">Free Guest Wi-Fi</div><button type="button" class="m-drawer-close" id="previewWifiClose">&times;</button></div>
+                <div class="wifi-box">
+                  <div class="wifi-row"><span style="opacity:0.65;">Network</span><strong id="previewWifiSsid"></strong></div>
+                  <div class="wifi-row"><span style="opacity:0.65;">Password</span><strong id="previewWifiPass"></strong></div>
+                </div>
+                <button type="button" class="m-cta-btn" id="previewCopyWifi">Copy Wi-Fi Password</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <div class="modal-box">
+      <div class="modal-title" id="clearModalTitle">Clear all menu items?</div>
+      <p class="modal-text">This removes every dish currently in your menu. You can reload the sample US menu anytime.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btnCancelClear">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmClear">Clear All Dishes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
